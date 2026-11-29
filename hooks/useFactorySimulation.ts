@@ -98,6 +98,13 @@ export function useFactorySimulation() {
       // Update KPIs
       setKpis(prev => {
         const throughput = randomWalk(prev.throughput, 120, 165, 3);
+        const tcd = randomWalk(prev.tcd || 3410, 3100, 3800, 25);
+        const steamToCane = randomWalk(prev.steamToCane || 42.4, 40.1, 46.5, 0.2);
+        const cogenPower = randomWalk(prev.cogenPower || 18.6, 16.5, 22.0, 0.15);
+        const polLoss = isCriticalMode 
+          ? Math.min(2.85, (prev.polLoss || 1.48) + 0.05) 
+          : randomWalk(prev.polLoss || 1.48, 1.35, 1.65, 0.02);
+
         const downtimePrevented = isCriticalMode
           ? Math.min(prev.downtimePrevented + 0.1, 48)
           : prev.downtimePrevented + (Math.random() * 0.05);
@@ -111,6 +118,10 @@ export function useFactorySimulation() {
 
         return {
           throughput: Math.round(throughput * 10) / 10,
+          tcd: Math.round(tcd),
+          steamToCane: Math.round(steamToCane * 10) / 10,
+          cogenPower: Math.round(cogenPower * 10) / 10,
+          polLoss: Math.round(polLoss * 100) / 100,
           downtimePrevented: Math.round(downtimePrevented * 10) / 10,
           maintenanceCostPerTon: Math.round(maintenanceCost),
           automationIndex: Math.round(automation * 10) / 10,

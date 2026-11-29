@@ -17,6 +17,9 @@ import {
   AlertTriangle,
   RotateCcw,
   Clock,
+  Flame,
+  Activity,
+  Layers,
 } from 'lucide-react';
 
 const DigitalTwin = dynamic(() => import('@/components/DigitalTwin'), {
@@ -170,48 +173,47 @@ export default function DashboardPage() {
       {/* Main content */}
       <div className="flex-1 overflow-hidden p-3 flex flex-col gap-3">
 
-        {/* KPI Row */}
+        {/* KPI Row (FR-OPS-02 Owner Executive Sugar KPIs) */}
         <div className="shrink-0 grid grid-cols-2 lg:grid-cols-4 gap-3">
           <KPICard
-            title="Current Throughput"
-            value={kpis.throughput}
-            unit="t/hr"
+            title="Crushing Rate (TCD)"
+            value={kpis.tcd || 3410}
+            unit="TCD"
             icon={Gauge}
             color="blue"
-            trend={kpis.throughput > 145 ? 'up' : kpis.throughput < 130 ? 'down' : 'stable'}
-            subtitle="Cane processing rate"
+            trend={kpis.tcd > 3400 ? 'up' : 'down'}
+            subtitle={`Rate: ${kpis.throughput} t/hr cane`}
+            decimals={0}
+          />
+          <KPICard
+            title="Steam-to-Cane %"
+            value={kpis.steamToCane || 42.4}
+            unit="%"
+            icon={Flame}
+            color={kpis.steamToCane > 45 ? 'amber' : 'green'}
+            trend={kpis.steamToCane > 43 ? 'up' : 'down'}
+            subtitle="Boiler target: < 43%"
             decimals={1}
           />
           <KPICard
-            title="AI Downtime Prevented"
-            value={kpis.downtimePrevented}
-            unit="hrs"
-            icon={ShieldCheck}
-            color="green"
-            trend="up"
-            subtitle="Cumulative session savings"
+            title="Co-Gen Export"
+            value={kpis.cogenPower || 18.6}
+            unit="MW"
+            icon={Zap}
+            color="blue"
+            trend={kpis.cogenPower > 18 ? 'up' : 'stable'}
+            subtitle="Grid power supply"
             decimals={1}
           />
           <KPICard
-            title="Maintenance Cost"
-            value={kpis.maintenanceCostPerTon}
-            unit="/ ton"
-            prefix="₹"
-            icon={IndianRupee}
-            color={costColor}
-            threshold={{ warn: 80, critical: 90, direction: 'above' }}
-            trend={kpis.maintenanceCostPerTon > 80 ? 'up' : 'down'}
-            subtitle="Target: below ₹80"
-          />
-          <KPICard
-            title="Manpower Automation"
-            value={kpis.automationIndex}
-            unit="% reduced"
-            icon={Bot}
-            color="green"
-            trend="up"
-            subtitle="Zero-touch index"
-            decimals={1}
+            title="Estimated Pol Loss"
+            value={kpis.polLoss || 1.48}
+            unit="%"
+            icon={Activity}
+            color={kpis.polLoss > 1.8 ? 'red' : kpis.polLoss > 1.5 ? 'amber' : 'green'}
+            trend={kpis.polLoss > 1.5 ? 'up' : 'down'}
+            subtitle="Sucrose loss limit < 1.6%"
+            decimals={2}
           />
         </div>
 

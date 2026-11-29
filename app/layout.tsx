@@ -7,8 +7,8 @@ import AIChatAssistant from '@/components/AIChatAssistant';
 import AlertNotificationEngine from '@/components/AlertNotificationEngine';
 
 export const metadata: Metadata = {
-  title: 'SugarNxt Smart Factory Command Center',
-  description: 'AI-Driven Cane-to-Bag Zero-Touch Manufacturing — SugarNxt Hackathon 2026',
+  title: 'Sugar Factory Smart Factory Command Center',
+  description: 'AI-Driven Cane-to-Bag Zero-Touch Manufacturing — Sugar Factory Hackathon 2026',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +19,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap"
           rel="stylesheet"
         />
+        <link
+          rel="stylesheet"
+          href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css"
+        />
+        <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js" async={false}></script>
       </head>
       <body className="bg-[#0f172a] text-[#f1f5f9] overflow-hidden">
         <FactoryProvider>

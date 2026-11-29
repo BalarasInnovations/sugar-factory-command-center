@@ -41,10 +41,10 @@ export default function Header() {
       <div className="flex items-center gap-2 min-w-0">
         <Factory className="w-4 h-4 text-[#22d3ee] shrink-0" />
         <h1 className="text-sm font-bold text-[#f1f5f9] truncate hidden sm:block tracking-wide">
-          SugarNxt Command Center
+          Sugar Factory Command Center
         </h1>
         <h1 className="text-sm font-bold text-[#f1f5f9] truncate sm:hidden">
-          SugarNxt
+          Sugar Factory
         </h1>
       </div>
 

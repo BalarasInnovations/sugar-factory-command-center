@@ -43,7 +43,7 @@ function exportAlerts(alerts: AIAlert[], format: 'csv' | 'json') {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sugarnxt-alerts-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `sugar-factory-alerts-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   } else {
@@ -63,7 +63,7 @@ function exportAlerts(alerts: AIAlert[], format: 'csv' | 'json') {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sugarnxt-alerts-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `sugar-factory-alerts-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -321,7 +321,7 @@ export default function AlertsPage() {
               <div className="w-2.5 h-2.5 rounded-full bg-[#10b981]/70" />
             </div>
             <span className="text-[9px] text-[#334155] terminal-text flex-1 text-center">
-              sugarnxt-ai-engine — live alert stream
+              sugar-factory-ai-engine — live alert stream
             </span>
             <motion.div
               className="w-1.5 h-1.5 rounded-full bg-[#ef4444]"

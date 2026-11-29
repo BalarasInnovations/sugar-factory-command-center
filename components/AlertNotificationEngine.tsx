@@ -54,7 +54,7 @@ function requestBrowserNotification(title: string, body: string, icon?: string) 
         body,
         icon: icon || '/favicon.ico',
         badge: '/favicon.ico',
-        tag: 'sugarnxt-alert',
+        tag: 'sugar-factory-alert',
         requireInteraction: false,
       });
     } catch {

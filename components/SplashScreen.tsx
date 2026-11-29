@@ -1,82 +1,77 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Zap } from 'lucide-react';
+import Image from 'next/image';
 
 export default function SplashScreen() {
   return (
-    <div className="fixed inset-0 bg-[#0f172a] flex flex-col items-center justify-center z-50 scanlines">
+    <div className="fixed inset-0 bg-[#0a0f1d] flex flex-col items-center justify-center z-50 scanlines">
       {/* Background grid */}
-      <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
+      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
       {/* Animated scan line */}
       <motion.div
-        className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[#22d3ee] to-transparent opacity-30"
+        className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-[#38bdf8] to-transparent opacity-40"
         initial={{ top: '0%' }}
         animate={{ top: '100%' }}
         transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
       />
 
-      {/* Logo mark */}
+      {/* Balaras Innovations Official Logo */}
       <motion.div
-        initial={{ scale: 0.6, opacity: 0 }}
+        initial={{ scale: 0.7, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="relative mb-6"
+        className="relative mb-5 flex flex-col items-center"
       >
-        <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#22d3ee]/20 to-[#10b981]/20 border border-[#22d3ee]/30 flex items-center justify-center relative">
+        <div className="relative p-2 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm shadow-[0_0_30px_rgba(59,130,246,0.2)]">
           <motion.div
-            className="absolute inset-0 rounded-2xl border border-[#22d3ee]"
-            animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0, 0.6] }}
-            transition={{ duration: 2, repeat: Infinity }}
+            className="absolute -inset-1 rounded-2xl border border-[#3b82f6]/40"
+            animate={{ scale: [1, 1.08, 1], opacity: [0.6, 0.1, 0.6] }}
+            transition={{ duration: 2.2, repeat: Infinity }}
           />
-          <Zap className="w-9 h-9 text-[#22d3ee]" />
+          <img
+            src="/balaras-logo.png"
+            alt="Balaras Innovations Logo"
+            className="w-24 h-auto object-contain drop-shadow-[0_4px_12px_rgba(59,130,246,0.4)]"
+          />
         </div>
       </motion.div>
 
-      {/* Title */}
+      {/* Requested Title: Balaras Sugar Factory Command Center */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3, duration: 0.5 }}
         className="text-center mb-2"
       >
-        <h1 className="text-2xl font-black text-[#f1f5f9] tracking-wider">
-          Sugar<span className="text-[#22d3ee] text-glow-blue">Nxt</span>
+        <h1 className="text-2xl lg:text-3xl font-extrabold text-[#f1f5f9] tracking-wide">
+          Balaras <span className="text-[#38bdf8] text-glow-blue">Sugar Factory Command Center</span>
         </h1>
-        <p className="text-xs text-[#475569] terminal-text tracking-widest uppercase mt-1">
-          Smart Factory Command Center
+        <p className="text-[11px] font-semibold text-[#64748b] tracking-[0.2em] uppercase font-mono mt-1 mb-8">
+          Integrated 3D GIS & Smart Factory Automation Platform
         </p>
       </motion.div>
-
-      {/* Subtitle */}
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5, duration: 0.5 }}
-        className="text-[11px] text-[#334155] terminal-text mb-8 text-center"
-      >
-        AI-Driven Cane-to-Bag Zero-Touch Manufacturing
-      </motion.p>
 
       {/* Loading bar */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="w-64 flex flex-col gap-2"
+        transition={{ delay: 0.5 }}
+        className="w-72 flex flex-col gap-2"
       >
-        <div className="flex items-center justify-between text-[9px] text-[#334155] terminal-text">
-          <span>INITIALIZING SYSTEMS</span>
+        <div className="flex items-center justify-between text-[9px] text-[#64748b] font-mono">
+          <span>INITIALIZING SUBSYSTEMS</span>
           <motion.span
             animate={{ opacity: [1, 0.3, 1] }}
             transition={{ duration: 1, repeat: Infinity }}
+            className="text-[#38bdf8]"
           >
             LOADING...
           </motion.span>
         </div>
         <div className="h-1 bg-[#1e293b] rounded-full overflow-hidden">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[#22d3ee] to-[#10b981]"
+            className="h-full rounded-full bg-gradient-to-r from-[#3b82f6] via-[#38bdf8] to-[#10b981]"
             initial={{ width: '0%' }}
             animate={{ width: '100%' }}
             transition={{ duration: 2.4, ease: 'easeInOut', delay: 0.2 }}
@@ -84,13 +79,10 @@ export default function SplashScreen() {
         </div>
 
         {/* Boot sequence */}
-        <div className="mt-2 space-y-0.5">
+        <div className="mt-2 space-y-1">
           {[
-            { label: 'Digital Twin Engine', delay: 0.7 },
-            { label: 'AI Predictive Module', delay: 1.0 },
-            { label: 'Telemetry Streams', delay: 1.3 },
-            { label: 'Alert Management System', delay: 1.6 },
-            { label: 'Factory Systems Online', delay: 1.9 },
+            { label: '3D GIS Spatial Engine (CesiumJS)', delay: 0.7 },
+            { label: 'Balaras OT Command Node Online', delay: 1.2 },
           ].map(({ label, delay }) => (
             <motion.div
               key={label}
@@ -100,34 +92,34 @@ export default function SplashScreen() {
               className="flex items-center gap-2"
             >
               <motion.div
-                className="w-1 h-1 rounded-full bg-[#10b981]"
+                className="w-1.5 h-1.5 rounded-full bg-[#10b981]"
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: delay + 0.1 }}
               />
-              <span className="text-[9px] text-[#334155] terminal-text">{label}</span>
+              <span className="text-[9px] text-[#64748b] font-mono">{label}</span>
               <motion.span
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: delay + 0.15 }}
-                className="text-[9px] text-[#10b981] terminal-text ml-auto"
+                className="text-[9px] text-[#10b981] font-mono font-bold ml-auto"
               >
-                OK
+                ONLINE
               </motion.span>
             </motion.div>
           ))}
         </div>
       </motion.div>
 
-      {/* Version tag */}
+      {/* Version & Organization Footer */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.2 }}
         className="absolute bottom-6 text-center"
       >
-        <p className="text-[9px] text-[#1e3a5f] terminal-text">
-          SugarNxt Command Center v1.0 · SugarNxt Hackathon 2026 · Challenge 4
+        <p className="text-[10px] text-[#334155] font-mono">
+          Balaras Innovations · Sugar Factory Command Center v1.0
         </p>
       </motion.div>
     </div>

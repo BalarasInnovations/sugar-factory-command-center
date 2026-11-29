@@ -1,7 +1,7 @@
-# SugarNXT
+# Sugar Factory
 
 ## Overview
-SugarNXT is a real-time AI-powered Command Center for sugar manufacturing plants. It monitors critical machines, predicts failures, and provides operators with a unified dashboard for zero-touch, cane-to-bag automation. Built for the AI-Driven Smart Sugar Factory Hackathon, it leverages advanced AI, 3D visualization, and real-time analytics to eliminate unplanned downtime and maximize efficiency.
+Sugar Factory is a real-time AI-powered Command Center for sugar manufacturing plants. It monitors critical machines, predicts failures, and provides operators with a unified dashboard for zero-touch, cane-to-bag automation. Built for the AI-Driven Smart Sugar Factory Hackathon, it leverages advanced AI, 3D visualization, and real-time analytics to eliminate unplanned downtime and maximize efficiency.
 
 ## Features
 - **Live Command Center Dashboard:** Animated KPIs, real-time plant health, ROI savings ticker, live telemetry charts, and critical failure simulation.
@@ -84,7 +84,7 @@ SugarNXT is a real-time AI-powered Command Center for sugar manufacturing plants
 [Specify your license here]
 
 ---
-*SugarNXT v1.0 — Built for the AI-Driven Smart Sugar Factory Hackathon Challenge*
+*Sugar Factory v1.0 — Built for the AI-Driven Smart Sugar Factory Hackathon Challenge*
 
 ---
 

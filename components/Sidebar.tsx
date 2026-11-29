@@ -9,10 +9,12 @@ import {
   Bell,
   Zap,
   Activity,
+  Globe,
 } from 'lucide-react';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/spatial-gis', label: '3D GIS Spatial', icon: Globe },
   { href: '/digital-twin', label: 'Digital Twin', icon: Box },
   { href: '/analytics', label: 'Analytics', icon: BarChart3 },
   { href: '/alerts', label: 'AI Alerts', icon: Bell },
@@ -24,14 +26,23 @@ export default function Sidebar() {
   return (
     <aside className="w-16 lg:w-56 h-screen bg-[#111827] border-r border-[#1e293b] flex flex-col shrink-0 relative z-20">
       {/* Logo */}
-      <div className="h-14 flex items-center justify-center lg:justify-start px-4 border-b border-[#1e293b]">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-md bg-gradient-to-br from-[#22d3ee] to-[#10b981] flex items-center justify-center">
-            <Zap className="w-4 h-4 text-[#0f172a]" strokeWidth={2.5} />
+      <div className="h-14 flex items-center justify-center lg:justify-start px-3 border-b border-[#1e293b]">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 p-1 flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(59,130,246,0.3)]">
+            <img
+              src="/balaras-logo.png"
+              alt="Balaras Innovations"
+              className="w-full h-full object-contain drop-shadow"
+            />
           </div>
-          <span className="hidden lg:block text-sm font-bold text-[#f1f5f9] tracking-wide">
-            SugarNxt
-          </span>
+          <div className="hidden lg:flex flex-col">
+            <span className="text-xs font-black text-[#f1f5f9] tracking-wide leading-tight">
+              Balaras
+            </span>
+            <span className="text-[10px] font-bold text-[#38bdf8] tracking-wider uppercase leading-tight font-mono">
+              Sugar Factory
+            </span>
+          </div>
         </div>
       </div>
 

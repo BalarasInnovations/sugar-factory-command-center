@@ -32,7 +32,11 @@ export interface AIAlert {
 }
 
 export interface KPIs {
-  throughput: number;
+  throughput: number; // TCD / rate
+  tcd: number; // Tonnes Crushed per Day
+  steamToCane: number; // Steam-to-Cane % (ideal 40-44%)
+  cogenPower: number; // Co-Gen Export (MW)
+  polLoss: number; // Estimated Pol (Sucrose) Loss %
   downtimePrevented: number;
   maintenanceCostPerTon: number;
   automationIndex: number;
@@ -64,6 +68,10 @@ export const INITIAL_MACHINES: MachineState[] = [
 
 export const INITIAL_KPIS: KPIs = {
   throughput: 142,
+  tcd: 3410,
+  steamToCane: 42.4,
+  cogenPower: 18.6,
+  polLoss: 1.48,
   downtimePrevented: 0,
   maintenanceCostPerTon: 74,
   automationIndex: 87,

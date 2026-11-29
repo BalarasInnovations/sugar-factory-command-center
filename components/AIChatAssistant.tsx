@@ -86,16 +86,16 @@ function generateAIResponse(
 
   // Downtime / savings
   if (q.includes('downtime') || q.includes('save') || q.includes('prevent') || q.includes('avoid')) {
-    return `🛡️ AI Downtime Prevention:\n\nDowntime Prevented: ${kpis.downtimePrevented.toFixed(1)} hrs this session\nEstimated savings: ₹${Math.round(kpis.downtimePrevented * 15000).toLocaleString('en-IN')}\nAlerts triggered: ${alerts.length}\n\nSugarNXT AI has pre-empted ${alerts.filter(a => a.severity === 'critical').length} critical failure events using predictive telemetry analysis. Each hour of downtime in a sugar factory costs approximately ₹15,000 in lost production.`;
+    return `🛡️ AI Downtime Prevention:\n\nDowntime Prevented: ${kpis.downtimePrevented.toFixed(1)} hrs this session\nEstimated savings: ₹${Math.round(kpis.downtimePrevented * 15000).toLocaleString('en-IN')}\nAlerts triggered: ${alerts.length}\n\nSugar Factory AI has pre-empted ${alerts.filter(a => a.severity === 'critical').length} critical failure events using predictive telemetry analysis. Each hour of downtime in a sugar factory costs approximately ₹15,000 in lost production.`;
   }
 
   // Greeting / hello
   if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q.includes('who are you')) {
-    return `👋 Hello! I'm the SugarNXT AI Assistant.\n\nI have real-time access to all factory sensor data. You can ask me:\n\n• "Which machine will fail next?"\n• "What is the boiler status?"\n• "How is plant efficiency?"\n• "Show me alert summary"\n• "What is the maintenance cost?"\n\nAll my answers are based on live telemetry data.`;
+    return `👋 Hello! I'm the Sugar Factory AI Assistant.\n\nI have real-time access to all factory sensor data. You can ask me:\n\n• "Which machine will fail next?"\n• "What is the boiler status?"\n• "How is plant efficiency?"\n• "Show me alert summary"\n• "What is the maintenance cost?"\n\nAll my answers are based on live telemetry data.`;
   }
 
   // Default fallback with context
-  return `🤖 SugarNXT AI Analysis:\n\nBased on current live data:\n\nHighest risk: ${highestRisk.name} at ${highestRisk.riskScore}%\nPlant efficiency: ${kpis.plantEfficiency}%\nActive alerts: ${alerts.length}\n\nCurrent system status: ${criticals.length > 0 ? '🚨 CRITICAL' : warnings.length > 0 ? '⚠️ WARNING' : '✅ OPTIMAL'}\n\nTry asking: "Which machine will fail next?" or "Boiler status" or "Show efficiency report".`;
+  return `🤖 Sugar Factory AI Analysis:\n\nBased on current live data:\n\nHighest risk: ${highestRisk.name} at ${highestRisk.riskScore}%\nPlant efficiency: ${kpis.plantEfficiency}%\nActive alerts: ${alerts.length}\n\nCurrent system status: ${criticals.length > 0 ? '🚨 CRITICAL' : warnings.length > 0 ? '⚠️ WARNING' : '✅ OPTIMAL'}\n\nTry asking: "Which machine will fail next?" or "Boiler status" or "Show efficiency report".`;
 }
 
 export default function AIChatAssistant() {
@@ -106,7 +106,7 @@ export default function AIChatAssistant() {
     {
       id: 'welcome',
       role: 'ai',
-      text: "👋 Hello! I'm SugarNXT AI.\n\nI have live access to all factory sensor data. Ask me anything:\n• Which machine will fail next?\n• Boiler / crusher / centrifuge status\n• Plant efficiency report\n• Maintenance cost analysis\n• Active alerts summary",
+      text: "👋 Hello! I'm Sugar Factory AI.\n\nI have live access to all factory sensor data. Ask me anything:\n• Which machine will fail next?\n• Boiler / crusher / centrifuge status\n• Plant efficiency report\n• Maintenance cost analysis\n• Active alerts summary",
       ts: new Date(),
     },
   ]);
@@ -207,7 +207,7 @@ export default function AIChatAssistant() {
                 <Bot className="w-4 h-4 text-[#0f172a]" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-[#f1f5f9] terminal-text">SugarNXT AI Assistant</p>
+                <p className="text-xs font-bold text-[#f1f5f9] terminal-text">Sugar Factory AI Assistant</p>
                 <div className="flex items-center gap-1">
                   <motion.div className="w-1.5 h-1.5 rounded-full bg-[#10b981]"
                     animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }} />
