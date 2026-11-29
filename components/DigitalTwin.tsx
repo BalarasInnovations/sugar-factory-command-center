@@ -233,7 +233,7 @@ function FactoryScene() {
         maxPolarAngle={Math.PI / 2.1}
         minPolarAngle={Math.PI / 5}
       />
-      <fog attach="fog" color="#0a1628" near={9} far={20} />
+      <fog attach="fog" args={['#0a1628', 9, 20]} />
     </>
   );
 }

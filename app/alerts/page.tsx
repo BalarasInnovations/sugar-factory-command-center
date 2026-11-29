@@ -264,7 +264,7 @@ export default function AlertsPage() {
             style={{
               background: `${color}10`,
               borderColor: `${color}30`,
-              ringColor: color,
+              outlineColor: color,
             }}
           >
             <p className="text-xl font-black terminal-text" style={{ color }}>{count}</p>

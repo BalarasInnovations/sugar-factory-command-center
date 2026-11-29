@@ -121,7 +121,7 @@ export function PredictiveCountdowns() {
         const predicted = predictHoursToMaintenance(m.riskScore, m.status);
         // Only update if machine status changed or not yet set
         const key = `${m.id}-${m.status}`;
-        if (!next[m.id + '-base'] || next[m.id + '-status'] !== m.status) {
+        if (!next[m.id + '-base'] || (next[m.id + '-status'] as unknown as string) !== m.status) {
           next[m.id] = predicted * 3600; // store in seconds
           next[m.id + '-base'] = predicted * 3600;
           next[m.id + '-status'] = m.status as unknown as number;
